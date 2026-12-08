@@ -47,6 +47,20 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+echo Waiting for the app to finish its first start (downloads champion portraits)...
+set /a TRIES=0
+:waitready
+curl -s -o nul http://localhost:3000/api/champions >nul 2>nul
+if %errorlevel% equ 0 goto ready
+set /a TRIES+=1
+if %TRIES% geq 90 (
+    echo [WARN] App did not answer after 3 minutes. Continuing anyway.
+    goto ready
+)
+timeout /t 2 /nobreak >nul
+goto waitready
+:ready
+
 echo [2/4] Stopping the tracker container...
 docker stop lol-arena-tracker >nul
 if %errorlevel% neq 0 (
