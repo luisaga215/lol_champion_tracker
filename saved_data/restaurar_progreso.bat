@@ -1,7 +1,7 @@
 @echo off
 title LoL Arena Tracker - Restore saved progress
 color 0b
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 echo ==============================================================
 echo    Restore saved champion progress (saved_data\arena_tracker.db)

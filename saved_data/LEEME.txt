@@ -1,0 +1,17 @@
+Respaldo de mi progreso en LoL Arena Tracker
+============================================
+
+arena_tracker.db = mis campeones con partidas jugadas, top 4 y victorias.
+
+Instalar en otra PC:
+1. Instalar Docker Desktop y abrirlo.
+2. Clonar el repo: git clone https://github.com/luisaga215/lol_champion_tracker
+3. (Opcional) Copiar el .env con RIOT_API_KEY al folder del repo.
+4. Doble clic en saved_data\restaurar_progreso.bat
+   Construye y levanta la app, copia arena_tracker.db dentro y abre http://localhost:3000
+
+Ojo: el .bat REEMPLAZA el progreso que tenga la app en esa PC.
+
+Para actualizar este respaldo desde la PC original:
+  docker cp lol-arena-tracker:/app/data/arena_tracker.db saved_data\arena_tracker.db
+y hacer commit/push.
